@@ -1,0 +1,39 @@
+{
+    "source": {
+      "include": [
+        "src"
+      ],
+      "exclude": [
+        "node_modules",
+        "public",
+        "docs"
+      ],
+      "includePattern": ".+\\.(jsx|js)$",
+      "excludePattern": "(^|\\/|\\\\)_"
+    },
+    "plugins": ["plugins/markdown"],
+    "templates": {
+      "default": {
+        "outputSourceFiles": true,
+        "includeDate": true,
+        "useLongnameInNav": true
+      }
+    },
+    "opts": {
+      "destination": "./docs",
+      "encoding": "utf8",
+      "recurse": true,
+      "verbose": false,
+      "template": "node_modules/docdash"
+    },
+    "docdash": {
+      "sort": true,
+      "search": true,
+      "collapse": true,
+      "meta": {
+        "title": "داکیومنت پروژه",
+        "description": "مستندات فارسی",
+        "keyword": "jsdoc, react"
+      }
+    }
+  }

@@ -1,0 +1,138 @@
+.topp{
+    width: 100%;
+    text-align: right;
+   height: 100vh;
+}
+.messages{
+    width: 100%;
+    direction: rtl;
+     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    
+}
+.topp p{
+     color: #3656be;
+     font-weight: bold;
+     font-size: 25px;
+     direction: rtl;
+}
+.boxmessage {
+    direction: ltr;
+    width: 30%;
+    height: 180px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.5);
+    background-color: #bfceff;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 50px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* بخش اسکرول شونده */
+.content-area {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 10px;
+    width: 100%;
+}
+
+/* نوار پایین ثابت */
+.bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.title {
+    font-size: 18px !important;
+    color: #0f2b86 !important;
+    text-align: right;
+}
+
+.msg {
+    direction: rtl;
+    font-size: 12px !important;
+    color: #4b6cd9;
+    text-align: justify;
+    background-color: none;
+    width: 100%;
+    word-wrap: break-word;
+    padding: 5px;
+}
+.imgg{
+    width: 30px;
+    height: 30px;
+}
+.delete,.update{
+    width: 90px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.update a, .delete a {
+    display: flex;     
+    align-items: center; 
+    gap: 6px;         
+    text-decoration: none;
+    color: inherit;
+}
+.delete p, .update p {
+    font-size: 14px !important;
+    color: #002983;
+}
+
+/* اسکرول‌بار */
+.content-area::-webkit-scrollbar {
+    width: 10px;
+}
+.content-area::-webkit-scrollbar-track {
+    background: #c7c6ff;
+    border-radius: 10px;
+}
+.content-area::-webkit-scrollbar-thumb {
+    background: #8d85ff;
+    border-radius: 10px;
+}
+.content-area::-webkit-scrollbar-thumb:hover {
+    background: #4d50ff;
+}
+
+
+.boxmessage::-webkit-scrollbar {
+    width: 10px; 
+}
+
+
+.boxmessage::-webkit-scrollbar-track {
+    background: #c7c6ff; 
+    border-radius: 10px;
+}
+
+.boxmessage::-webkit-scrollbar-thumb {
+    background: #8d85ff; 
+    border-radius: 10px;
+}
+
+
+.boxmessage::-webkit-scrollbar-thumb:hover {
+    background: #4d50ff; 
+}
+
+
+.boxmessage::-webkit-scrollbar-corner {
+    background: #bfceff; 
+}
+.delete p , .update p{
+    font-size: 10px;
+    color: #002983;
+}
+.icon{
+    position: fixed;
+    margin-top: 13px;
+    display: flex;
+    justify-content: space-between;
+}

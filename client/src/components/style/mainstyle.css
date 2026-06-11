@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Vazir';
+  src: url('fonts/Vazir-Regular-FD.woff2') format('woff2'),
+       url('fonts/Vazir-Regular-FD.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Vazir;
+}
+.mycontainer{
+    display: flex;
+    height: 100vh;
+    width: 100%;
+  }
+  .mainbody{ 
+    display: flex;
+    justify-content: center;
+    width: 84%;
+    height: 100vh;
+  }
+.menue {
+position: fixed;
+right: 0;
+      background-color: #3656be;
+      width: 16%;
+      height: 100vh; /* این را تغییر داده بودید */
+      border-top-left-radius: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  }
+  
+  .menue ul {
+      margin-top: 50px;
+      list-style: none; 
+      padding: 0;
+      width: 100%; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+  }
+  
+  .menue ul li {
+      text-align: center;
+      color: white;
+      cursor: pointer; 
+      width: 100%;
+      height: 65px;
+  }
+.menue ul li .active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #6985e0; 
+}
+
+.menue ul li .inactive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: transparent; 
+}
+
+  
+  .user_img {
+      margin-top: 40px;
+      width: 100px;
+      height: 100px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+  }
+  .user_img img {
+      max-width: 80%; 
+      max-height: 80%;
+      object-fit: cover; 
+  }
+  
+  .username p {
+      margin-top: 30px;
+      color: white;
+      text-align: center;
+  }
+.body { 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 50px; 
+  }

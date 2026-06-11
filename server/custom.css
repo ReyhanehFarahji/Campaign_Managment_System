@@ -1,0 +1,211 @@
+/* custom.css - راست‌چین کردن فقط متن‌های فارسی */
+
+/* 
+ * استراتژی:
+ * - ساختار کلی و منو: چپ‌چین (پیش‌فرض)
+ * - کدها: چپ‌چین (پیش‌فرض)
+ * - فقط متن‌های توضیحات فارسی: راست‌چین
+ */
+
+/* ========== راست‌چین کردن توضیحات ========== */
+
+/* توضیحات اصلی */
+.description, 
+.container-overview .description,
+article.description,
+div.description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات توابع */
+.function .description,
+.member .description,
+.namespace .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* پاراگراف‌های داخل توضیحات */
+.description p,
+.description ul,
+.description ol,
+.description li {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات پارامترها */
+.param-desc,
+.param-description,
+.params .description,
+.returns .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات example */
+.example,
+.example-caption,
+.description .example {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات @see */
+.see,
+.see li,
+.see a {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات @throws */
+.throws .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات @property */
+.properties .description,
+.property-desc {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیحات جزئیات */
+.details .description,
+.details .description p {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* توضیح کلی ماژول در هدر */
+header .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* ========== جداول پارامترها ========== */
+
+/* نام پارامتر (ltr بمونه) */
+.param-name,
+.params .name,
+.returns .name,
+code.param-name {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* تایپ پارامتر (ltr بمونه) */
+.param-type,
+.params .type,
+.returns .type,
+.type-signature {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* توضیح پارامتر (rtl بشه) */
+.param-desc,
+.params .description,
+.returns .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* ========== ویژگی‌های @property ========== */
+
+.properties td:last-child,
+.properties .description {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+.properties td:first-child,
+.properties .name,
+.properties .type {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* ========== مثال‌ها ========== */
+
+/* توضیح مثال (rtl) */
+.example-caption {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* کد مثال (ltr بمونه - مهم!) */
+.example code,
+.example pre,
+pre.prettyprint,
+code.prettyprint {
+    direction: ltr !important ;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+}
+
+/* ========== عناوین ========== */
+
+/* عنوان‌های پارامترها، مثال‌ها و... */
+.subsection-title,
+h4.name,
+h3.subsection-title {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* اسم تابع/کلاس (ltr بمونه) */
+h4.name code,
+h4.name .signature {
+    direction: ltr !important;
+    text-align: left !important;
+    display: inline-block;
+}
+
+/* ========== لینک‌های @see ========== */
+
+nav h3,
+.subsection-title {
+    direction: rtl !important;
+}
+
+/* ========== فونت فارسی (اختیاری) ========== */
+
+/* اگر فونت Iranian Sans یا Vazir داری */
+@font-face {
+    font-family: 'IRANSans';
+    src: url('../fonts/IRANSans.woff2') format('woff2');
+    /* می‌تونی فونت رو از https://github.com/rastikerdar/vazir-font دانلود کنی */
+}
+
+.description, 
+.param-desc,
+.see,
+.example-caption {
+    font-family: 'IRANSans', 'Tahoma', 'Vazir', sans-serif;
+    line-height: 1.8;
+}
+
+/* ========== بهبود فاصله‌ها ========== */
+
+.param-desc,
+.description p {
+    padding-right: 10px;
+    margin-right: 5px;
+}
+
+/* جداکننده بین پارامترها */
+.params td {
+    padding: 8px 5px;
+}
+
+/* ========== ریسپانسیو ========== */
+
+@media (max-width: 768px) {
+    .description {
+        text-align: right !important;
+    }
+}

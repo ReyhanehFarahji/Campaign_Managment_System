@@ -1,0 +1,123 @@
+.mymenue{
+    background-color: #3656be;
+    width: 25%;
+    border-top-left-radius: 86px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative; 
+    height: 100vh;
+  }
+
+.mymainbody{
+    display: flex;
+    justify-content: center;
+    width: 75%;
+  }
+.mybody { 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 80%; 
+    padding: 50px; 
+  }
+.login{
+    direction: rtl;
+    width: 50%;
+    height: 80%;
+    background-color: #6985e0;
+    border-radius: 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items:center;
+    padding: 30px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.516);
+}
+.namkarbary img{
+    width: 10%;
+    position: absolute;
+    left: 0;
+}
+.namkarbary,.pass{
+    width: 100%;
+    position: relative;
+}
+.login p{
+    color: #08278e;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+.login  input{
+    direction: ltr;
+    padding: 20px;
+    width: 100%;
+    margin-top: 50px;
+    height: 50px;
+    border-radius: 30px;
+    margin: auto;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.516);
+}
+.login button{
+    width: 50%;
+    height: 55px;
+    background-color: #3656be;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.605);
+}
+  .shapetop,
+  .shapebotonm {
+    width: 100%;
+    height: 40%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+.shapetop .shape1{
+    position: absolute;
+    top: 20px;
+    left: -50%;
+    width: 200%;
+    height: 50px;
+    background-color: #6985e0;
+    transform: rotate(160deg);
+  }
+.shapetop .shape2{
+    position: absolute;
+    top: 120px;
+    left: -50%;
+    width: 200%;
+    height: 50px;
+    background-color: #6985e0;
+    transform: rotate(160deg);
+}
+.shapebotonm .shape1{
+    position: absolute;
+    bottom:20px;
+    left: -50%;
+    width: 200%;
+    height: 50px;
+    background-color: #6985e0;
+    transform: rotate(160deg);
+  }
+.shapebotonm .shape2{
+    position: absolute;
+    bottom: 120px;
+    left: -50%;
+    width: 200%;
+    height: 50px;
+    background-color: #6985e0;
+    transform: rotate(160deg);
+}
+.txt h2 {
+    font-size: 36px;
+    text-align: center;
+    color: white;
+  }
+  

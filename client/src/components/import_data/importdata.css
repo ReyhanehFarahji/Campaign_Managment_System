@@ -1,0 +1,236 @@
+.top {
+    direction: rtl; 
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 20px; 
+    box-sizing: border-box; 
+}
+.import {
+    width: 50%;
+}
+.import h5{
+    color: white;
+}
+.import .hidden-file-input {
+    display: none;
+}
+.import .custom-file-upload-button {
+    text-align: center;
+    width: 100%;
+    background-color:rgb(129, 156, 245);
+    color:white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 20px;
+    display: inline-block;
+    transition: all 1s ease;
+}
+
+.import .custom-file-upload-button:hover  {
+    background-color:rgb(52, 91, 222);
+    color: white;
+}
+
+
+.top button {
+    widows: 50%;
+    padding: 15px 25px; 
+    background-color:rgb(129, 156, 245);
+    color:white;
+    font-size: 20px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 1s ease;
+}
+
+.top button:hover {
+    background-color:rgb(52, 91, 222);
+    color: white;
+}
+.filters{
+    text-align: right;
+    padding: 20px;
+    margin-top: 50px;
+    background-color: #bfceff; 
+    width: 100%;
+    border-radius: 30px;
+}
+.filters h3{
+    color: #3656be;
+    margin-bottom: 10px;
+}
+.filters hr {
+    width: 100%; 
+    height: 3px; 
+    background-color: #3656be; 
+}
+.box{
+    padding: 20px 40px;
+    direction: rtl;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.bum{
+    direction: rtl;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+.mybtn{
+    background-color: #3656be;
+    width: 220px;
+    border-radius: 20px;
+    color: white;
+    margin-top: 30px;
+    padding: 10px;
+    transition: all 0.5s;    
+}
+.mybtn:hover{
+    background-color: #1d3a98;
+}
+.mybtn:active {
+    transform: scale(0.90);
+}
+
+.box2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 15px;
+}
+.box2 label{
+    display: inline-block;
+    text-align: center;
+    width: 200px;
+    font-size: 17px;
+    margin: 10px;
+}
+.box2 .circle{
+     padding: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #3656be;
+}
+.box2 select{
+    display: inline-block;
+    padding: 5px;
+    width: 220px;
+    border-radius: 22px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+.box2 input{
+    text-align: center;
+    padding: 5px;
+    width: 150px;
+    border-radius: 22px;
+}
+.bottom{
+    width: 100%;
+    direction: rtl;
+  margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+}
+.box3{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.box3 label{
+    color: #3656be;
+    font-weight: bold;
+}
+.campain_msg{
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+
+}
+.campain_msg textarea{
+    margin-top: 10px;
+    width:100%;
+    height: 100px;
+    direction: rtl;
+    padding: 10px;
+    background-color:#d6d6d6;
+    border-radius: 20px;
+}
+.campain_msg input{
+    padding: 10px;
+    width: 100%;
+    height: 50px;
+    background-color:#d6d6d6;
+    border-radius: 20px;
+}
+.box3 select{
+    width: 130px;
+    background-color: #d6d6d6;
+    border-radius: 22px;
+}
+.bottom button{
+    width: 150px;
+    height: 60px;
+    background-color: #017b51;
+    color: white;
+    font-size: 15px;
+    border-radius: 20px;
+}
+.box3 button{
+    background-color: #3656be;
+    width: 210px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+button img{
+width: 50px;
+}
+
+/* // */
+/* استایل پایه برای تمام اعلان‌های شناور */
+.toast-notification {
+    direction: rtl;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideDown 0.4s ease-out;
+}
+
+/* رنگ قرمز برای خطا */
+.toast-error { background: #ff5252; }
+
+/* رنگ سبز برای موفقیت */
+.toast-success { background: #4caf50; }
+
+@keyframes slideDown {
+    from { transform: translate(-50%, -100%); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+.import-section{
+    width: 50%;
+}

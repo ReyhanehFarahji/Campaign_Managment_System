@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Uploads
+uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Documentation (با JSDoc ساخته میشه)
+docs/
+
+# فایل حساس - حاوی API Key
+scheduler.js

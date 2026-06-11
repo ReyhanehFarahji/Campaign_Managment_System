@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پیام‌های ارسال شده</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .notification {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-right: 4px solid #1a73e8;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .notification-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+        
+        .notification-message {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .notification-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        
+        .notification-meta span {
+            background: #f0f2f5;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        .refresh-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+        
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 50px;
+            font-size: 18px;
+        }
+        
+        .auto-refresh {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📨 پیام‌های ارسال شده کمپین‌ها</h1>
+        
+        <div class="stats" id="stats"></div>
+        
+        <div style="text-align: center;">
+            <button class="refresh-btn" onclick="loadNotifications()">
+                🔄 بروزرسانی
+            </button>
+        </div>
+        
+        <div class="auto-refresh">
+            <span class="blink">⚫</span>
+            <span>بروزرسانی خودکار هر ۱۰ ثانیه</span>
+        </div>
+        
+        <div id="notifications"></div>
+    </div>
+
+    <script>
+        async function loadNotifications() {
+            try {
+                const response = await fetch('/api/notifications');
+                const data = await response.json();
+                
+                // آمار
+                document.getElementById('stats').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-number">${data.total || 0}</div>
+                        <div class="stat-label">کل پیام‌ها</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.today || 0}</div>
+                        <div class="stat-label">امروز</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${data.students || 0}</div>
+                        <div class="stat-label">دانشجویان</div>
+                    </div>
+                `;
+                
+                // لیست پیام‌ها
+                const container = document.getElementById('notifications');
+                
+                if (!data.logs || data.logs.length === 0) {
+                    container.innerHTML = '<div class="empty">هنوز هیچ پیامی ارسال نشده 📭</div>';
+                    return;
+                }
+                
+                container.innerHTML = data.logs.map(log => `
+                    <div class="notification">
+                        <div class="notification-title">📢 ${log.campaign_title || 'کمپین'}</div>
+                        <div class="notification-message">${log.message || ''}</div>
+                        <div class="notification-meta">
+                            <span>👥 ${log.students_count || 0} دانشجو</span>
+                            <span>📅 ${log.jalali_date || log.sent_date}</span>
+                            <span>${log.status === 'sent' ? '✅ ارسال شد' : '❌ خطا'}</span>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('خطا:', error);
+                document.getElementById('notifications').innerHTML = 
+                    '<div class="empty">❌ خطا در دریافت پیام‌ها</div>';
+            }
+        }
+        
+        // بارگذاری اولیه
+        loadNotifications();
+        
+        // بروزرسانی هر ۱۰ ثانیه
+        setInterval(loadNotifications, 10000);
+    </script>
+</body>
+</html>

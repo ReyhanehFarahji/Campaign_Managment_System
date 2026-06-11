@@ -1,0 +1,113 @@
+.header {
+    padding: 30px 40px;
+    direction: rtl;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 126px;
+    background-color: #bfceff;
+    border-radius: 30px;
+    align-items: center;
+    justify-content: space-between;
+  }
+.usernameh,.email,.exit{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+}
+.exit{
+    justify-content: flex-end;
+}
+.exit img{
+    margin-right: 50px;
+}
+.maincontainer{
+    width: 100%;
+    padding-top: 50px; 
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+}
+.cright{
+    direction: rtl;
+    width: 60%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+
+}
+
+.cright button{
+    width: 143px;
+    height: 55px;
+    background-color: #3656be;
+    margin: 20px;
+    color: white;
+    font-size: 20px;
+    border-radius: 10px;
+}
+.bb{
+    margin-top: 10px;
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    flex-direction: row-reverse;
+}
+.cleft{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+}
+.t,.input p {
+    font-weight: bold;
+    direction: rtl;
+    font-size: 20px;
+    margin: 5px;
+    color: #3656be;
+}
+.input{
+ padding: 5px;
+}
+.input input{
+    background-color: #bfceff;
+    height: 50px;
+    border-radius: 30px;
+    width:80%;
+    margin-top: 10px;
+    padding: 10px;
+}
+.t2{
+    font-weight: bold;
+    font-size: 15px;
+    margin: 5px;
+    color: #6480db;
+}
+.bu{
+    width: 95%;
+    background-color: #6985e0;
+    height: 84px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.bu p{
+    color: white;
+    font-size: 18px;
+}
+.bu img{
+    width: 15%;
+}
+.ii{
+    direction: rtl;
+    display: flex;
+    justify-content: flex-start;
+}
+.ii input{
+text-align: center;
+}

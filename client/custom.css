@@ -1,0 +1,42 @@
+/* راست‌چین کردن توضیحات */
+
+.description,
+.description *,
+.param-desc,
+.param-desc *,
+.params td:last-child,
+.params td:last-child *,
+.properties td:last-child,
+.properties td:last-child *,
+.returns .description,
+.throws .description,
+.see,
+.see *,
+.member .description,
+.method .description,
+.type-typedef .description,
+.subsection-title,
+.example-caption {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* کدها و اسم‌ها چپ‌چین */
+code, pre, .name, .signature, .type-signature, .param-type, .param-name,
+.params td:first-child,
+.properties td:first-child {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* منو - بدون تغییر */
+nav {
+    direction: ltr !important;
+}
+
+/* فاصله بیشتر برای خوانایی */
+.description p,
+.param-desc {
+    line-height: 2.2;
+    padding-right: 10px;
+}

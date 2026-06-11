@@ -1,0 +1,789 @@
+/* ------------------------- Modal Styles ------------------------- */
+
+/* Overlay: The semi-transparent background that covers the entire screen */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* کمی تیره‌تر و شفاف‌تر */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px); /* اضافه کردن افکت بلور به پشت Modal */
+  }
+  
+  /* Modal Box: The actual content container */
+  .modal-box {
+    background: linear-gradient(to bottom right, #ffffff, #f0f4f8); /* گرادینت ملایم */
+    padding: 30px; /* فضای داخلی بیشتر */
+    border-radius: 15px; /* گوشه‌های گردتر */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* سایه عمیق‌تر */
+    width: 90%;
+    max-width: 550px; /* کمی عریض‌تر */
+    text-align: right;
+    z-index: 1001;
+    border: 1px solid #e0e0e0; /* حاشیه ظریف */
+    overflow-y: auto; /* اگر محتوا زیاد بود، اسکرول عمودی فعال شود */
+    max-height: 85vh; /* حداکثر ارتفاع modal نسبت به ارتفاع viewport */
+  }
+  
+  /* عنوان Modal */
+  .modal-box h2 {
+    color: #2c3e50; /* رنگ تیره‌تر برای عنوان */
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    border-bottom: 2px solid #3498db; /* خط زیر عنوان */
+    padding-bottom: 10px;
+  }
+  
+  /* برچسب‌ها (Labels) */
+  .modal-box label {
+    display: block; /* هر برچسب در یک خط جدا */
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #34495e; /* رنگ تیره‌تر برای برچسب‌ها */
+    font-size: 15px;
+  }
+  
+  /* فیلدهای ورودی و Select Box */
+  .modal-box input[type="text"],
+  .modal-box select.input-select { /* فرض می‌کنیم select شما کلاس input-select دارد */
+    direction: rtl;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px; /* فاصله بین فیلدها */
+    border: 1px solid #bdc3c7; /* حاشیه ملایم‌تر */
+    border-radius: 8px;
+    font-family: 'Vazirmatn', sans-serif; /* اطمینان از استفاده از فونت */
+    font-size: 14px;
+    color: #34495e;
+    box-sizing: border-box; /* برای اینکه padding و border محاسبه شوند */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .modal-box input[type="text"]:focus,
+  .modal-box select.input-select:focus {
+    outline: none;
+    border-color: #3498db; /* رنگ آبی هنگام فوکوس */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* سایه ملایم دور فیلد */
+  }
+  
+  /* استایل‌های سفارشی برای select box (اگر نیاز بود) */
+  .modal-box select.input-select {
+      appearance: none; /* حذف ظاهر پیش‌فرض مرورگر */
+      background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2334495e"><path d="M7 10l5 5 5-5z"/></svg>'); /* آیکون فلش پایین */
+      background-repeat: no-repeat;
+      background-position: left 15px center;
+      background-size: 16px;
+  }
+  
+  /*-------------------- Calendar Styles (within modal) --------------------*/
+  /* مطمئن شوید که کلاس‌های تقویم شما اینجا یا در فایل جداگانه تعریف شده باشند */
+  .my-calendar-container {
+      width: 100%;
+      direction: rtl;
+      margin-bottom: 15px; /* فاصله از پایین */
+  }
+  
+  .my-calendar {
+    font-family: 'Vazirmatn', sans-serif;
+
+    border-radius: 8px!important; /* گردتر شدن گوشه‌های تقویم */
+    border: 1px solid #bdc3c7!important; /* حاشیه ملایم */
+    font-size: 15px;
+    padding: 12px 14px!important;
+    background-color: white; /* اطمینان از پس‌زمینه سفید */
+  }
+  
+  /* استایل‌های تقویم از react-multi-date-picker */
+  .rmdp-wrapper {
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    border-radius: 12px!important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1)!important; /* سایه ملایم‌تر برای پنل تقویم */
+    border: none!important;
+    padding: 10px!important;
+    background: #ffffff!important;
+    width: 100%; /* اطمینان از عرض کامل */
+  }
+  
+  .rmdp-header-values { font-size: 16px!important; font-weight: 600!important; }
+  .rmdp-top-class { padding: 10px 5px!important; }
+  .rmdp-arrow { border: none!important; }
+  .rmdp-arrow-container {
+    background: #f0f0f0!important;
+    padding: 5px!important;
+    border-radius: 6px!important;
+    transition: 0.2s;
+  }
+  .rmdp-arrow-container:hover { background: #e0e0e0!important; }
+  .rmdp-day {
+    border-radius: 8px!important;
+    height: 38px!important;
+    width: 38px!important;
+  }
+  .rmdp-day span { display: flex; justify-content: center; align-items: center; }
+  .rmdp-selected { background: #3498db!important; color: #fff!important; border-radius: 8px!important; } /* رنگ آبی برای انتخاب شده */
+  .rmdp-today span { border: 1px solid #3498db!important; color: #3498db!important; border-radius: 8px!important; }
+  .rmdp-day:hover { background: #f4f4f4!important; }
+  .rmdp-week-day { color: #555!important; font-weight: 600!important; }
+  .rmdp-calendar { direction: rtl!important; }
+  /*-------------------- End Calendar Styles --------------------*/
+  
+  
+  /* ------------------------- Modal Buttons ------------------------- */
+  .modal-buttons {
+    display: flex;
+    justify-content: flex-end; /* دکمه‌ها به سمت راست */
+    gap: 15px; /* فاصله بین دکمه‌ها */
+    margin-top: 30px; /* فاصله از بالای modal */
+  }
+  
+  /* دکمه اصلی (ذخیره) */
+  .btn-primary {
+    background: linear-gradient(to right, #3498db, #2980b9); /* گرادینت آبی */
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px; /* گوشه‌های کاملاً گرد */
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); /* سایه برای دکمه */
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(to right, #2980b9, #3498db); /* تغییر گرادینت هنگام هاور */
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6); /* سایه قوی‌تر */
+    transform: translateY(-2px); /* کمی بالا رفتن دکمه */
+  }
+  
+  /* دکمه ثانویه (بستن) */
+  .btn-gray {
+    background-color: #ecf0f1; /* رنگ خاکستری روشن */
+    color: #7f8c8d; /* رنگ متن تیره‌تر */
+    padding: 10px 25px;
+    border: 1px solid #bdc3c7; /* حاشیه ظریف */
+    border-radius: 25px; /* گوشه‌های گرد */
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-gray:hover {
+    background-color: #dcdcdc;
+    color: #555;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+ /* استایل‌های مربوط به کادر زمان */
+.rmdp-time-column {
+    display: flex; /* چیدمان افقی برای ساعت و دقیقه */
+    align-items: center; /* وسط چین کردن عمودی */
+    justify-content: center; /* وسط چین کردن افقی */
+    margin-top: 10px; /* فاصله از بالای تقویم */
+    width: 100%; /* عرض کامل */
+}
+
+.rmdp-time-container {
+    display: flex;
+    align-items: center;
+    margin: 0 5px; /* فاصله بین ساعت/دقیقه و جداکننده */
+}
+
+.rmdp-time-separator {
+    font-size: 1.2em; /* اندازه فونت جداکننده (:) */
+    margin: 0 2px;
+    color: #555; /* رنگ جداکننده */
+}
+
+.rmdp-input {
+    width: 50px; /* عرض فیلدهای ورودی ساعت و دقیقه */
+    height: 35px; /* ارتفاع فیلدهای ورودی */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center; /* وسط چین کردن عدد داخل فیلد */
+    font-size: 1em;
+    box-sizing: border-box; /* برای اینکه padding و border محاسبه شوند */
+    -moz-appearance: textfield; /* حذف ظاهر پیش‌فرض عددی در فایرفاکس */
+}
+
+/* حذف ظاهر پیش‌فرض عددی در کروم، سافاری، ادج */
+.rmdp-input::-webkit-outer-spin-button,
+.rmdp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rmdp-hour-input {
+    /* استایل‌های خاص برای ساعت (اگر لازم بود) */
+}
+
+.rmdp-minute-input {
+    /* استایل‌های خاص برای دقیقه (اگر لازم بود) */
+}
+
+/* تنظیمات کلی تر برای تقویم و Modal */
+.modal-box {
+    /* ... سایر استایل‌های modal-box ... */
+    padding: 30px; /* فضای داخلی بیشتر */
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 90%; /* عرض Modal */
+    max-width: 500px; /* حداکثر عرض */
+    position: relative; /* برای دکمه بستن */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* وسط چین کردن محتوا */
+}
+
+.modal-box h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.modal-box label {
+    display: block; /* لیبل‌ها در خط خودشان باشند */
+    width: 100%; /* عرض کامل */
+    text-align: right; /* راست چین کردن لیبل */
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+.calendar-and-time-picker-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* چیدمان عمودی */
+    align-items: center; /* وسط چین کردن محتوا */
+    margin-bottom: 20px; /* فاصله از بخش تکرار */
+}
+
+.my-calendar-container {
+    /* این کلاس باید دورDatePicker و کادر زمان قرار گیرد */
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* چیدمان عمودی */
+    align-items: center; /* وسط چین کردن */
+}
+
+/* استایل‌های خود کتابخانه react-multi-date-picker */
+/* ممکن است لازم باشد این کلاس‌ها را ویرایش کنید یا کلاس‌های سفارشی خود را اضافه کنید */
+.my-calendar {
+    width: 100% !important; /* اطمینان از اینکه تقویم عرض کامل را می‌گیرد */
+}
+
+.my-calendar .rmdp-container {
+    width: 100% !important;
+    box-shadow: none; /* حذف سایه پیش‌فرض */
+    border: 1px solid #eee; /* اضافه کردن حاشیه */
+    border-radius: 6px;
+}
+
+.my-calendar .rmdp-header {
+    background-color: #f8f8f8; /* رنگ هدر */
+    padding: 10px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.my-calendar .rmdp-day-picker,
+.my-calendar .rmdp-week-day-picker {
+    padding: 10px;
+}
+
+.my-calendar .rmdp-arrow {
+    border-color: #555; /* رنگ فلش‌های جابجایی ماه */
+}
+
+.my-calendar .rmdp-selected {
+    background-color: #4CAF50 !important; /* رنگ روز انتخاب شده */
+    color: white !important;
+}
+
+/* استایل برای select */
+.input-select {
+    width: 100%;
+    height: 45px;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    background-color: white;
+    cursor: pointer;
+    text-align: right; /* راست چین کردن متن */
+    appearance: none; /* حذف ظاهر پیش‌فرض */
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;charset=utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>');
+    background-repeat: no-repeat;
+    background-position: left 15px center; /* قرار دادن آیکون فلش در سمت چپ */
+    padding-left: 40px; /* فضای اضافه برای آیکون */
+}
+
+/* استایل دکمه‌ها */
+.modal-buttons {
+    display: flex;
+    justify-content: space-around; /* پخش کردن دکمه‌ها */
+    width: 100%;
+    margin-top: 30px; /* فاصله از بالای دکمه‌ها */
+}
+
+.modal-buttons button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    min-width: 120px; /* حداقل عرض برای دکمه‌ها */
+}
+
+.btn-gray {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn-gray:hover {
+    background-color: #d5d5d5;
+}
+
+.btn-primary {
+    background-color: #4CAF50; /* رنگ سبز */
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+}
+
+/* استایل Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* نیمه شفاف */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* اطمینان از نمایش روی همه عناصر */
+}
+
+
+.custom-repeat-container {
+    direction: rtl;
+  padding: 25px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 1px solid #e0e0e0;
+  max-width: 700px;
+  margin: 20px auto;
+  color: #333; /* رنگ متن پیش‌فرض */
+}
+
+.heading {
+  font-size: 1.6em; /* کمی بزرگتر */
+  color: #2c3e50; /* رنگ سرمه‌ای تیره */
+  margin-bottom: 25px;
+  border-bottom: 3px solid #4c56af; /* سبز پررنگ */
+  padding-bottom: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.sub-heading {
+    font-size: 1.2em;
+    color: #444;
+    margin-bottom: 15px;
+    font-weight: bold;
+    margin-top: 20px; /* فاصله از بالا */
+}
+
+.radio-group {
+  margin-bottom: 30px;
+  border: 1px solid #dcdcdc; /* کمی روشن‌تر */
+  padding: 18px 25px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  cursor: pointer;
+  font-size: 1.15em; /* کمی بزرگتر */
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.radio-label:hover {
+    color: #4c7faf; /* سبز هنگام هاور */
+}
+
+.radio-input {
+  margin-right: 15px;
+  accent-color: #6a4caf;
+  transform: scale(1.25); /* کمی بزرگتر */
+  cursor: pointer;
+}
+
+/* استایل برای select سفارشی */
+.select-wrapper {
+  margin: 0 10px; /* فاصله در طرفین */
+  position: relative;
+  display: inline-block; /* برای اینکه درست کنار متن قرار بگیرد */
+}
+
+.select-field {
+  text-align: center;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  cursor: pointer;
+  background-color: #fff;
+  padding-right: 35px; /* فضای کافی برای آیکون فلش */
+  min-width: 60px; /* حداقل عرض */
+  text-align: center;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
+.select-wrapper:hover .select-arrow {
+    border-color: #4c66af; /* تغییر رنگ فلش هنگام هاور روی wrapper */
+}
+
+.custom-section {
+  margin-top: 25px;
+  border-top: 1px dashed #ccc;
+  padding-top: 25px;
+}
+
+.month-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.month-button {
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid #ddd;
+  background-color: #ffffff;
+  color: #333;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.month-button:hover {
+  background-color: #eef;
+  border-color: #cce;
+}
+
+.month-button-selected {
+  background-color: #4c6faf; 
+  color: white;
+  border: 1px solid #4c66af;
+  box-shadow: 0 2px 8px rgba(102, 76, 175, 0.4);
+  font-weight: bold;
+}
+.month-button-selected:hover {
+    background-color: #455da0; 
+    border-color: #5645a0;
+}
+
+
+/* استایل‌های DaySelector */
+.day-selector-container {
+  margin-left: 25px;
+  margin-top: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 15px 20px;
+  background-color: #fefefe;
+  box-shadow: inset 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.day-selector-heading {
+  font-size: 1.1em;
+  color: #444;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 10px; /* فاصله بیشتر بین روزها */
+}
+
+.day-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 1px solid #eee;
+  background-color: white;
+  color: #555;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.day-button:hover {
+  background-color: #564caf;
+  color: white;
+  border-color: #4c87af;
+}
+
+.day-button-selected {
+  width: 40px;
+  height: 40px;
+  vertical-align: middle;
+  background-color: #4c56af;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  border: 1px solid #614caf;
+  box-shadow: 0 2px 8px rgba(76, 99, 175, 0.4);
+  font-weight: bold;
+}
+.day-button-selected:hover {
+    background-color: #455da0;
+    border-color: #5345a0;
+}
+
+
+/* استایل‌های Summary Box */
+.summary-box {
+  margin-top: 30px;
+  padding: 20px 25px;
+  background-color: #ece8f5; 
+  border-radius: 10px;
+  border-left: 6px solid #4c74af;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.summary-heading {
+  font-size: 1.2em;
+  color: #2e4a7d;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.summary-text {
+  font-size: 1em;
+  color: #333; /* رنگ متن تیره */
+  line-height: 1.7; /* فاصله خطوط بیشتر */
+}
+
+/* استایل دکمه‌های رادیویی غیرفعال */
+.radio-group input[type="radio"]:disabled + label {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.radio-group select:disabled {
+    background-color: #f0f0f0;
+    border-color: #e0e0e0;
+    cursor: not-allowed;
+}
+.quick-select-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 20px;
+}
+
+.quick-btn {
+  padding: 8px 14px;
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+  color: #1e88e5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+.quick-btn:hover {
+  background-color: #bbdefb;
+  border-color: #64b5f6;
+  color: #0d47a1;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.quick-btn:active {
+  transform: scale(0.96);
+}
+.month-selector-container {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  
+  gap: 25px;
+}
+
+.month-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.month-button,
+.month-button-selected {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid #b0bec5;
+  background-color: #f5f5f5;
+  color: #37474f;
+  cursor: pointer;
+  transition: 0.25s;
+  font-weight: 500;
+}
+
+.month-button:hover {
+  background-color: #e0f7fa;
+}
+
+.month-button-selected {
+  background-color: #1976d2;
+  color: white;
+  border-color: #1565c0;
+}
+
+.month-config-card {
+  border: 1px solid #cfd8dc;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: #fafafa;
+}
+
+.month-config-header {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #01579b;
+}
+
+.quick-select-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.quick-btn {
+  padding: 7px 14px;
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+  color: #1e88e5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+.quick-btn:hover {
+  background-color: #bbdefb;
+  color: #0d47a1;
+}
+
+.interval-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.interval-input-group label {
+  font-size: 0.85em;
+  color: #455a64;
+}
+
+.interval-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid #b0bec5;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.9em;
+}
+
+.apply-btn {
+  background-color: #81c784;
+  border: 1px solid #66bb6a;
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.apply-btn:hover {
+  background-color: #66bb6a;
+}
+.clear-btn {
+  padding: 7px 14px;
+  background-color: #ffebee;
+  border: 1px solid #ef9a9a;
+  color: #d32f2f;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: 0.25s;
+  font-weight: 600;
+}
+
+.clear-btn:hover {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+}
+.summary-box {
+  border: 1px dashed #bdbdbd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 20px;
+  background-color: #f9f9f9;
+}
+
+.summary-box h4 {
+  margin-top: 0;
+  color: #424242;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.summary-item {
+  font-size: 0.9em;
+  color: #616161;
+  margin-bottom: 6px;
+}
+
+.summary-item strong {
+  color: #263238;
+  margin-left: 5px; /* کمی فاصله بین عنوان ماه و روزها */
+}
